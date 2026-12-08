@@ -1,0 +1,17 @@
+/* SilvassaCricketStore app: app-only safety net, injected into silvassacricketstore.com.
+
+   The APK is only a shell around the live website, so the website's own stylesheets are the
+   single source of truth for layout. This file must stay free of layout/typography rules: every
+   copy of a site rule kept here is a stale snapshot that overrides the newer live UI inside the
+   app, which is exactly what made website UI updates and new sections invisible in the APK.
+
+   Keep this file byte-identical to android/app/src/main/assets/polish.css. */
+/* scs-polish v5 */
+
+/* Never allow a page to scroll sideways inside the app frame. */
+html, body { max-width: 100%; }
+body { overflow-x: hidden; }
+
+/* Sticky product-page "Add to cart" bar: keep its height free so it cannot cover the page end.
+   This is additive padding only; it never changes how the site itself lays anything out. */
+body:has(#sb.on) { padding-bottom: 84px; }

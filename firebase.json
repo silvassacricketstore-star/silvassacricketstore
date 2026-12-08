@@ -1,3 +1,4 @@
+
 {
   "hosting": {
     "public": ".",
@@ -8,7 +9,19 @@
       "node_modules/**",
       "functions/**",
       "Cred/**",
-      "Requirement/**"
+      "Requirement/**",
+      "project-tree.txt",
+      "android/**",
+      "Assets/**/*.apk",
+      "**/*.apk",
+      "**/*.aab",
+      "**/*.exe",
+      "**/*.dll",
+      "**/*.bat",
+      "**/*.cmd",
+      "**/*.ps1",
+      "**/*.jks",
+      "**/*.keystore"
     ]
   }
 }

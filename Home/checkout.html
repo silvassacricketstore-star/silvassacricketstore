@@ -27,7 +27,7 @@ input,select{width:100%;height:42px;border:1px solid var(--line);border-radius:8
 .btn.s{width:auto;height:42px;padding:0 18px;font-size:14px}.btn.o{background:#fff;color:var(--forest);border:1px solid var(--forest)}.btn.l{background:var(--lime);color:var(--dark)}
 .ln{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.ln img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#EEF1EC}
 .tr{display:flex;justify-content:space-between;padding:5px 0}.tr.g{font-weight:700;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px;color:var(--forest)}.tr.d{color:var(--ok)}
-.cp{display:flex;gap:8px;margin:14px 0 4px}.cp input{text-transform:uppercase}
+.cpn{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed var(--line,#ccc);border-radius:8px;padding:8px 10px;margin:6px 0}.cpn .btn{width:auto;padding:6px 14px}.cp{display:flex;gap:8px;margin:14px 0 4px}.cp input{text-transform:uppercase}
 .alert{background:#FBE0DD;color:var(--err);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}.okm{background:#DDF3E7;color:var(--ok);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
 .empty{text-align:center;color:var(--mut);padding:56px 12px}.empty h1{margin-bottom:10px}
 .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;display:none}.busy .spin{display:inline-block}@keyframes s{to{transform:rotate(360deg)}}
@@ -56,9 +56,32 @@ footer.ft{background:var(--dark);color:#aab8ae;text-align:center;padding:22px 16
 .mc{background:#fff;border-radius:14px;width:100%;max-width:460px;max-height:calc(100dvh - 32px);overflow:auto;padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:mIn .25s ease}@keyframes mIn{from{transform:translateY(16px);opacity:0}}
 .mc h2{margin-bottom:4px}.mc .fg{margin-top:14px}.mc .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
 .ferr{color:var(--err);font-size:12px;margin-top:3px}input[aria-invalid=true]{border-color:var(--err)}
+
+/* ---- keep the page inside the phone screen ---- */
+html,body{max-width:100%;overflow-x:hidden}
+.hd{flex-wrap:nowrap}.logo{min-width:0}.sec{flex:none;white-space:nowrap}
+@media(max-width:600px){.hd{gap:8px;padding:8px 12px}.logo img{height:40px;max-width:130px}.logo span{display:none}.logo.nl span{display:block;font-size:18px;white-space:nowrap}.sec{font-size:12px}.ann{font-size:12px;padding:6px 10px}}
+/* ---- thank-you screen ---- */
+#ty{align-items:flex-start;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.tyc{margin:auto;min-width:0}
+.tyb{display:grid;gap:10px}.tyb .btn.s{width:100%;height:46px;display:flex}
+.cfw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.tyd div{align-items:flex-start}.tyd span:first-child{flex:none}.tyd b,.tyd span:last-child{min-width:0;text-align:right;overflow-wrap:anywhere}
+@keyframes sheet{from{transform:translateY(70px);opacity:0}}
+@media(max-width:600px){
+#ty{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0}
+.tyc{flex:1 0 auto;display:flex;flex-direction:column;width:100%;max-width:none;margin:0;padding:0;background:transparent;border-radius:0;box-shadow:none;animation:none}
+.tyh{flex:none;padding:calc(env(safe-area-inset-top,0px) + 28px) 24px 26px}
+.tyh h1{color:#fff;font-size:40px;margin:12px 0 6px}.tyh p{color:rgba(255,255,255,.86);font-size:15px;max-width:330px;margin:0 auto}
+.ck{width:88px;height:88px}.ck .ring{fill:var(--lime)}.ck .tk{stroke:var(--dark)}.ck .rp{stroke:var(--lime)}
+.tys{flex:1 0 auto;display:flex;flex-direction:column;background:#fff;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px -14px rgba(0,0,0,.4);animation:sheet .55s cubic-bezier(.2,.9,.3,1) .12s backwards}
+.tyd{margin:0 0 6px;font-size:14px}.tyd div{padding:6px 0;border-bottom:1px dashed var(--line)}.tyd div:last-child{border-bottom:0}
+.tyb{margin-top:auto;padding-top:6px}.tyb .bar{margin:6px 0 2px}.tyb .note{text-align:center;font-size:12.5px}
+}
+@media(max-width:600px) and (max-height:700px){.ck{width:64px;height:64px}.tyh{padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:16px}.tyh h1{font-size:32px;margin:8px 0 4px}.tyh p{font-size:14px}.tys{padding-top:14px}.tyd div{padding:4px 0}}
 </style></head><body>
 <div class="ann">Genuine cricket gear, delivered across India.</div>
-<header class="hd"><a class="logo" href="index.html#/" aria-label="SilvassaCricketStore home"><img src="../Assets/Logo/Logo.png" alt="SCS logo" onerror="this.style.display='none'"><span>SilvassaCricketStore</span></a><span class="sec">🔒 Secure checkout</span></header>
+<header class="hd"><a class="logo" href="index.html#/" aria-label="SilvassaCricketStore home"><img src="../Assets/Logo/Logo.png" alt="SCS logo" onerror="this.style.display='none';this.parentNode.classList.add('nl')"><span>SilvassaCricketStore</span></a><span class="sec">🔒 Secure checkout</span></header>
 <main id="v"><div class="wrap"><div class="empty">Loading checkout…</div></div></main>
 <footer class="ft">© SilvassaCricketStore · Payments are processed securely by Razorpay. We never store your card details.</footer>
 <div id="ty" role="dialog" aria-live="polite" aria-label="Order confirmed"></div><div id="toast" class="toast" role="status"></div>
@@ -79,18 +102,19 @@ footer.ft{background:var(--dark);color:#aab8ae;text-align:center;padding:22px 16
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, query, where, limit, getDocs, getDoc, addDoc, setDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, query, where, limit, getDocs, getDoc, addDoc, setDoc, doc, serverTimestamp, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ---------- Settings ---------- */
 const RAZORPAY_KEY_ID = "rzp_live_U0PSxdjQceQt3E";   // PUBLIC key id only. Never put the secret here.
 const SHIPPING_FLAT = 0;          // rupees. 0 = free
 const FREE_SHIPPING_ABOVE = 0;    // 0 = not used
 const REDIRECT_SECONDS = 5;
+const NOTIFY_URL = "https://script.google.com/macros/s/AKfycbxRBfpcq0SPYkcVMYnm5SUh846aLuboQ8qPLH95kocZ7C-cKkvxK2iOFdJm48qo8RFk/exec";   // order alerts (Telegram). Public URL; the server verifies everything.
 const CT = { phone: "+91 70463 89173", tel: "+917046389173" };
 
 const app = initializeApp({ apiKey: "AIzaSyBuhC88hfPaYatMF2eU8BCk9LmAMrheufE", authDomain: "silvassacricketstore-4557c.firebaseapp.com", projectId: "silvassacricketstore-4557c", storageBucket: "silvassacricketstore-4557c.firebasestorage.app", messagingSenderId: "441799530052", appId: "1:441799530052:web:6fc80bc509b1bad00f4e11" });
 const auth = getAuth(app), db = getFirestore(app);
-const LOGIN = "../index.html", HOME = "index.html", ORDERS = "index.html#/account/orders", STASH = "scs_unsaved_order";
+const LOGIN = "../login.html", HOME = "index.html", ORDERS = "index.html#/account/orders", STASH = "scs_unsaved_order";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
@@ -100,7 +124,7 @@ const rd = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catc
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 const P = new URLSearchParams(location.search), buyId = P.get("buy"), isBuy = !!buyId;
-let user = null, lines = isBuy ? [{ id: buyId, q: Math.max(1, parseInt(P.get("qty")) || 1) }] : rd("scs_cart").filter(c => c && c.id && c.q > 0).map(c => ({ id: c.id, q: c.q }));
+let user = null, lines = isBuy ? [{ id: buyId, q: Math.max(1, parseInt(P.get("qty")) || 1), size: String(P.get("size") || "").trim(), color: String(P.get("color") || "").trim() }] : rd("scs_cart").filter(c => c && c.id && c.q > 0).map(c => ({ id: c.id, q: c.q, size: String(c.size || "").trim(), color: String(c.color || "").trim() }));
 let addrs = [], sel = null, pm = "online", q = null, coupon = "", busy = false, saving = false, profile = {};
 
 const view = h => { $("#v").innerHTML = `<div class="wrap">${h}</div>`; };
@@ -111,26 +135,40 @@ const payLabel = () => pm === "cod" ? `Place order · ${inr(q?.grandTotal)} (Cas
 const setBusy = (on, t) => { busy = on; const b = $("#pay"); if (!b) return; b.disabled = on || !q || !q.lines.length || q.issues.length > 0; b.classList.toggle("busy", on); $("#payt").textContent = on ? (t || "Please wait…") : payLabel(); };
 
 /* ---------- price calculation ---------- */
+const cpOk = c => c.audience !== "selected" || (!!user && (c.allowedUids || []).includes(user.uid));
+let avail = [];
+async function loadCoupons() { try { const now = Date.now(); avail = (await getDocs(query(collection(db, "coupons"), where("active", "==", "active"), limit(50)))).docs.map(d => ({ id: d.id, ...d.data() })).filter(c => cpOk(c) && (!c.validTo?.toMillis || c.validTo.toMillis() >= now) && (!c.validFrom?.toMillis || c.validFrom.toMillis() <= now) && !(c.usageLimit && (c.used || 0) >= c.usageLimit)); const flags = await Promise.all(avail.map(async c => { try { return (await getDoc(doc(db, "coupons", c.code || c.id, "usedBy", user.uid))).exists(); } catch { return false; } })); avail = avail.filter((c, i) => !flags[i]); } catch (e) { console.error(e); avail = []; } }
+function drawCoupons() { const e = $("#cl"); if (!e) return; const sub = q?.subtotal || 0; e.innerHTML = avail.length ? `<div class="note" style="margin:8px 0 4px"><b>Available coupons</b></div>${avail.map(c => { const code = c.code || c.id, on = q?.couponCode === code, short = sub < (+c.minPrice || 0); return `<div class="cpn"><div><b>${esc(code)}</b>${c.audience === "selected" ? ' <span class="badge">Just for you</span>' : ""}<br><span class="note">${esc(c.discountPercent)}% off · min. ${inr(c.minPrice)}${c.maxDiscount ? ` · up to ${inr(c.maxDiscount)}` : ""}${short ? ` · add ${inr((+c.minPrice || 0) - sub)} more` : ""}</span></div><button type="button" class="btn s o" data-pc="${esc(code)}"${on || short ? " disabled" : ""}>${on ? "Applied" : "Apply"}</button></div>`; }).join("")}` : ""; e.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { coupon = b.dataset.pc; $("#cc").value = coupon; refresh(); }); }
 async function compute(code) {
-  const merged = new Map(); lines.forEach(l => merged.set(l.id, Math.min((merged.get(l.id) || 0) + l.q, 100)));
+  const merged = new Map(); lines.forEach(l => { const k = l.id + "\u0001" + (l.size || "") + "\u0001" + (l.color || ""); merged.set(k, Math.min((merged.get(k) || 0) + l.q, 100)); });
+  const tot = new Map(); merged.forEach((v, k) => { const i = k.split("\u0001")[0]; tot.set(i, (tot.get(i) || 0) + v); });
   const out = [], issues = [];
-  for (const [id, qty] of merged) {
+  for (const [key, qty] of merged) {
+    const [id, size, color] = key.split("\u0001");
     let d = null; try { if (!id.includes("/")) { const s = await getDoc(doc(db, "products", id)); d = s.exists() ? s.data() : null; } } catch (e) { console.error(e); }
     if (!d || (d.status || "active") !== "active") { issues.push("An item in your cart is no longer available."); continue; }
-    const stock = +d.stock || 0, price = +(d.mrp ?? d.price) || 0;
-    if (stock < 1) { issues.push(`${d.name} is out of stock.`); continue; }
-    if (qty > stock) { issues.push(`Only ${stock} of ${d.name} available. Please reduce the quantity in your cart.`); continue; }
+    const sizes = (Array.isArray(d.sizes) ? d.sizes : String(d.sizes || "").split(",")).map(s => String(s).trim()).filter(Boolean);
+    if (sizes.length && !sizes.includes(size)) { issues.push(`Please select a valid size for ${d.name}.`); continue; }
+    const cs = Array.isArray(d.colors) && d.colors.length ? d.colors : null, co = cs ? (cs.find(x => x.name === color) || (cs.length === 1 && !color ? cs[0] : null)) : null;
+    if (cs && !co) { issues.push(`Please select a valid color for ${d.name}.`); continue; }
+    if (co && sizes.length && co.stock?.[size] == null) { issues.push(`${d.name} (${co.name}) is not available in size ${size}.`); continue; }
+    const stock = co ? (sizes.length ? +co.stock?.[size] || 0 : Object.values(co.stock || {}).reduce((a, b) => a + (+b || 0), 0)) : +d.stock || 0, base = +(d.mrp ?? d.price) || 0, price = sizes.length ? (+d.sizePrice?.[size] || base) : base, mn = Math.max(1, Math.floor(+d.minQty) || 1);
+    if (stock < 1) { issues.push(`${d.name}${co?.name ? ` (${co.name}${size ? ", " + size : ""})` : size ? ` (${size})` : ""} is out of stock.`); continue; }
+    if (qty > stock) { issues.push(`Only ${stock} of ${d.name}${co?.name ? ` (${co.name}${size ? ", " + size : ""})` : size ? ` (${size})` : ""} available. Please reduce the quantity in your cart.`); continue; }
+    if (qty < mn) { issues.push(`Minimum order for ${d.name} is ${mn}. Please increase the quantity.`); continue; }
     if (price <= 0) { issues.push(`${d.name} can't be purchased right now.`); continue; }
-    out.push({ id, name: d.name || "Product", sku: d.sku || "", qty, price, image: (d.images || [])[0] || "" });
+    out.push({ id, productId: id, name: d.name || "Product", sku: d.sku || "", ...(size && sizes.length ? { size } : {}), ...(co?.name ? { color: co.name } : {}), qty, price, image: co?.images?.[0] || (d.images || [])[0] || "", desc: String(d.description || d.desc || "").replace(/\s+/g, " ").slice(0, 160) });
   }
   const subtotal = r2(out.reduce((a, l) => a + l.price * l.qty, 0));
   let discount = 0, applied = "", couponError = "";
   const cc = String(code || "").trim().toUpperCase();
   if (cc) {
     let c = null; try { const s = await getDoc(doc(db, "coupons", cc)); c = s.exists() ? s.data() : null; } catch (e) { console.error(e); couponError = "We couldn't check that coupon right now."; }
-    const now = Date.now();
+    const now = Date.now(); let usedBy = false;
+    if (c && user) { try { usedBy = (await getDoc(doc(db, "coupons", cc, "usedBy", user.uid))).exists(); } catch (e) { console.error(e); } }
     if (couponError) { }
-    else if (!c || c.active !== "active") couponError = "This coupon code is not valid.";
+    else if (!c || c.active !== "active" || !cpOk(c)) couponError = "This coupon code is not valid.";
+    else if (usedBy) couponError = "You have already used this coupon.";
     else if (c.validFrom?.toMillis && c.validFrom.toMillis() > now) couponError = "This coupon is not active yet.";
     else if (c.validTo?.toMillis && c.validTo.toMillis() < now) couponError = "This coupon has expired.";
     else if (c.usageLimit && (c.used || 0) >= c.usageLimit) couponError = "This coupon has reached its usage limit.";
@@ -154,7 +192,7 @@ onAuthStateChanged(auth, async u => {
   if (!lines.length) return view(`<div class="empty"><h1>Your cart is empty</h1><p style="margin-bottom:16px">Add some gear to your cart before checking out.</p><a class="btn s" style="display:inline-flex" href="${HOME}#/shop">Continue shopping</a></div>`);
   try { profile = (await getDoc(doc(db, "users", user.uid))).data() || {}; } catch (e) { console.error(e); }
   try { addrs = (await getDocs(query(collection(db, "users", user.uid, "addresses"), limit(20)))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.isDefault ? 1 : 0) - (a.isDefault ? 1 : 0)); } catch (e) { console.error(e); }
-  sel = addrs[0]?.id || null; build();
+  await loadCoupons(); sel = addrs[0]?.id || null; build();
   await refresh();
 });
 
@@ -163,7 +201,7 @@ async function refresh() {
   catch (e) { console.error(e); q = { lines: [], issues: ["We couldn't load your order. Please refresh the page."], subtotal: 0, discount: 0, shipping: 0, grandTotal: 0, couponCode: "", couponError: "" }; }
   if (q.couponError) { $("#cm").innerHTML = `<div class="alert">${esc(q.couponError)}</div>`; coupon = ""; }
   else $("#cm").innerHTML = q.couponCode ? `<div class="okm">Coupon <b>${esc(q.couponCode)}</b> applied.</div>` : "";
-  drawSum();
+  drawSum(); drawCoupons();
 }
 
 /* ---------- page ---------- */
@@ -193,7 +231,7 @@ function build() {
     </section>
     <div id="msg"></div></div>
     <aside class="sum"><section class="box"><h2>Order summary</h2><div id="lines"></div><div id="iss"></div>
-      <div class="cp"><input id="cc" placeholder="Coupon code" aria-label="Coupon code" maxlength="20"><button class="btn s o" id="ca" type="button">Apply</button></div><div id="cm"></div>
+      <div class="cp"><input id="cc" placeholder="Coupon code" aria-label="Coupon code" maxlength="20"><button class="btn s o" id="ca" type="button">Apply</button></div><div id="cm"></div><div id="cl"></div>
       <div id="tot" style="margin-top:10px"></div>
       <button class="btn" id="pay" style="margin-top:14px" disabled><span class="spin"></span><span id="payt">Pay securely</span></button>
       <p class="note" style="margin-top:10px;text-align:center">${isBuy ? "" : `<a href="${HOME}#/shop" style="text-decoration:underline">Continue shopping</a> · `}Secure checkout</p></section></aside></div>`);
@@ -298,7 +336,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#em").c
 $("#em").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); saveEdit(); } });
 
 function drawSum() {
-  $("#lines").innerHTML = q.lines.map(l => `<div class="ln"><img src="${esc(img(l.image))}" alt=""><div><b>${esc(l.name)}</b><div class="note">Qty ${l.qty} × ${inr(l.price)}</div></div><div>${inr(l.price * l.qty)}</div></div>`).join("") || `<p class="note">No items available.</p>`;
+  $("#lines").innerHTML = q.lines.map(l => `<div class="ln"><img src="${esc(img(l.image))}" alt=""><div><b>${esc(l.name)}</b>${l.color ? `<div class="note">Color: <b>${esc(l.color)}</b></div>` : ""}${l.size ? `<div class="note">Size: <b>${esc(l.size)}</b></div>` : ""}<div class="note">Qty ${l.qty} × ${inr(l.price)}</div></div><div>${inr(l.price * l.qty)}</div></div>`).join("") || `<p class="note">No items available.</p>`;
   $("#iss").innerHTML = q.issues.map(i => `<div class="alert">${esc(i)} <a href="${HOME}#/shop" style="text-decoration:underline">Back to shop</a></div>`).join("");
   $("#tot").innerHTML = `<div class="tr"><span>Subtotal</span><span>${inr(q.subtotal)}</span></div>${q.discount > 0 ? `<div class="tr d"><span>Discount (${esc(q.couponCode)})</span><span>− ${inr(q.discount)}</span></div>` : ""}<div class="tr"><span>Shipping</span><span>${q.shipping > 0 ? inr(q.shipping) : "Free"}</span></div><div class="tr g"><span>Total</span><span>${inr(q.grandTotal)}</span></div>`;
   setBusy(false);
@@ -338,31 +376,51 @@ async function placeOrder() {
 async function already(o) { try { return !(await getDocs(query(collection(db, "orders"), where("uid", "==", o.uid), where("orderNumber", "==", o.orderNumber), limit(1)))).empty; } catch { return false; } }
 const estDate = d => { const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(d).split("-").map(Number), e = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 15)); return e.toISOString().slice(0, 10); };  // 15 calendar days after the IST placement date, stored as YYYY-MM-DD
 const fmtEst = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+async function saveOrder(o) {   // order + coupon usage count are written together, so the limit can't be exceeded
+  const oRef = doc(db, "orders", o.orderNumber), cRef = o.couponCode ? doc(db, "coupons", o.couponCode) : null, uRef = cRef ? doc(db, "coupons", o.couponCode, "usedBy", o.uid) : null;
+  await runTransaction(db, async t => {
+    if ((await t.get(oRef)).exists()) return;                       // retry of an already saved order: don't count twice
+    let c = null; if (cRef) { try { const cs = await t.get(cRef); c = cs.exists() ? cs.data() : null; } catch (e) { console.error(e); } }
+    const again = uRef ? (await t.get(uRef)).exists() : false;      // this customer already used this coupon
+    if (c && again && !o.paymentId) { const e = new Error("used"); e.code = "coupon-used"; throw e; }
+    if (c && c.usageLimit && (c.used || 0) >= c.usageLimit && !o.paymentId) { const e = new Error("limit"); e.code = "coupon-limit"; throw e; }   // paid orders are still saved
+    t.set(oRef, { ...o, createdAt: serverTimestamp() });
+    if (c && !again) t.set(uRef, { orderNumber: o.orderNumber, usedAt: serverTimestamp() });
+    if (c && !again) t.update(cRef, { used: increment(1), ...(c.usageLimit && (c.used || 0) + 1 >= c.usageLimit ? { active: "inactive" } : {}) });   // last use switches the coupon off
+  });
+}
 async function persist(o) {                       // order document id = order number, so a retry can never create a duplicate
   let code = ""; o.estimatedDeliveryDate = o.estimatedDeliveryDate || estDate(new Date());   // set once, so retries keep the same date
   for (let i = 0; i < 4; i++) {
-    try { await setDoc(doc(db, "orders", o.orderNumber), { ...o, createdAt: serverTimestamp() }); return { ok: true }; }
-    catch (e) { console.error(e); code = e.code || "error"; if (await already(o)) return { ok: true }; if (code === "permission-denied") break; await wait(1200); }
+    try { await saveOrder(o); return { ok: true }; }
+    catch (e) { console.error(e); code = e.code || "error"; if (code === "coupon-limit" || code === "coupon-used") break; if (await already(o)) return { ok: true }; if (code === "permission-denied") break; await wait(1200); }
   }
   return { ok: false, code };
+}
+/* Order alert: fire-and-forget. Sends only the order id and the customer's login token; the server re-reads the order from Firestore and verifies payment itself. Never blocks or breaks checkout. */
+async function notifyOrder(o) {
+  try {
+    const idToken = await user.getIdToken();
+    fetch(NOTIFY_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "notifyOrder", idToken, orderId: o.orderNumber }) }).catch(() => {});
+  } catch (e) { console.error(e); }
 }
 async function placeCod(o) {
   saving = true; overlay(true, "Placing your order…");
   const r = await persist(o); overlay(false); saving = false;
-  if (r.ok) return done(o);
-  setBusy(false); show(`We couldn't place your order (${r.code}). Please try again.`);
+  if (r.ok) { notifyOrder(o); return done(o); }
+  setBusy(false); show(`${r.code === "coupon-used" ? "You have already used this coupon. Please remove it and try again." : r.code === "coupon-limit" ? "Sorry, this coupon was just used up. Please remove it and try again." : `We couldn't place your order (${r.code}). Please try again.`}`);
 }
 async function onPaid(order, resp) {
   saving = true; overlay(true, "Payment received. Saving your order…");
   const o = { ...order, paymentId: resp.razorpay_payment_id };
   try { localStorage.setItem(STASH, JSON.stringify(o)); } catch {}
   const r = await persist(o); overlay(false);
-  if (r.ok) { try { localStorage.removeItem(STASH); } catch {} return done(o); }
+  if (r.ok) { try { localStorage.removeItem(STASH); } catch {} notifyOrder(o); return done(o); }
   saving = false; setBusy(false); failScreen(o, r.code);
 }
 function failScreen(o, code) {
   view(`<div class="empty"><h1>Payment received</h1><p>Your payment went through, but we couldn't save your order details just now${code ? ` (${esc(code)})` : ""}.<br>Your order is stored on this device. Tap below to try again, or contact us with this payment ID.</p><p style="margin:14px 0"><b>${esc(o.paymentId)}</b><br><span class="note">Order ${esc(o.orderNumber)} · ${inr(o.grandTotal)}</span></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn s" id="rt"><span class="spin"></span><span>Try saving again</span></button><a class="btn s l" style="display:inline-flex" href="tel:${CT.tel}">Call ${CT.phone}</a></div></div>`);
-  $("#rt").onclick = async () => { const b = $("#rt"); b.disabled = true; b.classList.add("busy"); const r = await persist(o); if (r.ok) { try { localStorage.removeItem(STASH); } catch {} done(o); } else { b.disabled = false; b.classList.remove("busy"); toast("Still couldn't save. Please call us."); } };
+  $("#rt").onclick = async () => { const b = $("#rt"); b.disabled = true; b.classList.add("busy"); const r = await persist(o); if (r.ok) { try { localStorage.removeItem(STASH); } catch {} notifyOrder(o); done(o); } else { b.disabled = false; b.classList.remove("busy"); toast("Still couldn't save. Please call us."); } };
 }
 async function flushStash() {
   let o = null; try { o = JSON.parse(localStorage.getItem(STASH)); } catch {}
@@ -370,7 +428,7 @@ async function flushStash() {
   if (o.paymentId) { o.status = "PAID"; o.paymentStatus = "PAID"; o.paymentMethod = "Razorpay"; }   // upgrades orders stashed by the older version
   overlay(true, "Finishing your earlier order…");
   const r = await persist(o); overlay(false);
-  if (r.ok) { try { localStorage.removeItem(STASH); } catch {} done(o); return true; }
+  if (r.ok) { try { localStorage.removeItem(STASH); } catch {} notifyOrder(o); done(o); return true; }
   failScreen(o, r.code); return true;
 }
 
@@ -378,14 +436,14 @@ async function flushStash() {
 function done(o) {
   try { localStorage.removeItem("scs_pending"); if (!isBuy) localStorage.setItem("scs_cart", "[]"); } catch {}
   const cod = o.paymentMethod === "COD", t = $("#ty");
-  t.innerHTML = `<div class="tyc"><svg class="ck" viewBox="0 0 110 110" aria-hidden="true"><circle class="rp" cx="55" cy="55" r="44"/><circle class="ring" cx="55" cy="55" r="44"/><path class="tk" d="M36 56l14 14 25-29"/></svg>
-    <h1>Thank you!</h1><p>${cod ? "Your order is placed. Please keep the cash ready for delivery." : "Your payment was successful and your order is confirmed."}</p>
-    <div class="tyd"><div><span>Order number</span><b>${esc(o.orderNumber)}</b></div><div><span>${cod ? "Pay on delivery" : "Amount paid"}</span><b>${inr(o.grandTotal)}</b></div>${o.estimatedDeliveryDate ? `<div><span>Estimated delivery</span><b>${esc(fmtEst(o.estimatedDeliveryDate))}</b></div>` : ""}${o.paymentId ? `<div><span>Payment ID</span><span>${esc(o.paymentId)}</span></div>` : ""}</div>
-    <div class="bar"><i id="bar"></i></div><p class="note" id="cd">Taking you to your orders in ${REDIRECT_SECONDS}…</p>
-    <a class="btn s" style="display:inline-flex;margin-top:12px" href="${ORDERS}">View my orders now</a></div>`;
-  const cols = ["#C4E86B", "#ffffff", "#0B6B45", "#F2B84B", "#7FD1AE"];
-  for (let i = 0; i < 42; i++) { const c = document.createElement("i"); c.className = "cf"; const ang = Math.random() * Math.PI * 2, d = 140 + Math.random() * 260; c.style.cssText = `background:${cols[i % cols.length]};--x:${Math.cos(ang) * d}px;--y:${Math.sin(ang) * d + 120}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${0.25 + Math.random() * .25}s`; t.appendChild(c); }
-  t.classList.add("on"); scrollTo(0, 0);
+  t.innerHTML = `<div class="tyc"><div class="tyh"><svg class="ck" viewBox="0 0 110 110" aria-hidden="true"><circle class="rp" cx="55" cy="55" r="44"/><circle class="ring" cx="55" cy="55" r="44"/><path class="tk" d="M36 56l14 14 25-29"/></svg>
+    <h1>Thank you!</h1><p>${cod ? "Your order is placed. Please keep the cash ready for delivery." : "Your payment was successful and your order is confirmed."}</p></div>
+    <div class="tys"><div class="tyd"><div><span>Order number</span><b>${esc(o.orderNumber)}</b></div><div><span>${cod ? "Pay on delivery" : "Amount paid"}</span><b>${inr(o.grandTotal)}</b></div>${o.estimatedDeliveryDate ? `<div><span>Estimated delivery</span><b>${esc(fmtEst(o.estimatedDeliveryDate))}</b></div>` : ""}${o.paymentId ? `<div><span>Payment ID</span><span>${esc(o.paymentId)}</span></div>` : ""}</div>
+    <div class="tyb"><div class="bar"><i id="bar"></i></div><p class="note" id="cd">Taking you to your orders in ${REDIRECT_SECONDS}…</p>
+    <a class="btn s" href="${ORDERS}">View my orders now</a><a class="btn s o" href="${HOME}#/shop">Continue shopping</a></div></div></div>`;
+  const w = document.createElement("div"); w.className = "cfw"; t.appendChild(w); const cols = ["#C4E86B", "#ffffff", "#0B6B45", "#F2B84B", "#7FD1AE"];
+  for (let i = 0; i < 42; i++) { const c = document.createElement("i"); c.className = "cf"; const ang = Math.random() * Math.PI * 2, d = 140 + Math.random() * 260; c.style.cssText = `background:${cols[i % cols.length]};--x:${Math.cos(ang) * d}px;--y:${Math.sin(ang) * d + 120}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${0.25 + Math.random() * .25}s`; w.appendChild(c); }
+  document.body.style.overflow = "hidden"; t.classList.add("on"); scrollTo(0, 0); t.scrollTop = 0;
   const start = Date.now(), total = REDIRECT_SECONDS * 1000, tick = setInterval(() => {
     const e = Date.now() - start, left = Math.max(0, Math.ceil((total - e) / 1000));
     const bar = $("#bar"), cd = $("#cd"); if (bar) bar.style.width = Math.min(100, e / total * 100) + "%"; if (cd) cd.textContent = `Taking you to your orders in ${left}…`;
